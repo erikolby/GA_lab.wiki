@@ -1,1 +1,1 @@
-Welcome to the GA_lab wiki!
+Welcome to the GA_lab (Genome Analysis lab) wiki!
