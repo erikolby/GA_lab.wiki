@@ -17,9 +17,16 @@ for the genome assembly PacBio reads together with illumina reads will be used. 
 # Which analyses / softwares
 ## Genome Assembly
 ### Canu
-Canu is used for whole genome 
-Canu is a de novo whole-genome shotgun (WGS) assembler especially
-design for long-read sequencing technologies.
+[Canu](https://canu.readthedocs.io/en/latest/) is a software used for whole genome assembly of noisy, long-read, single molecule sequences (good for data coming from PacBio).  
+
+### Pilon
+The software [Pilon](https://github.com/broadinstitute/pilon/wiki) uses short reads, in our case Illumina, to improve the assembly. It improves the assembly in many ways. Click the Pilon link for more information from their wiki. 
+
+### MUMmer 
+[MUMmer](http://mummer.sourceforge.net/manual/) is used for the evaluation of the assembly quality. The MUMmer plot should be extracted. The analysis is done with the output from the softwares nucmer and promer. 
+
+## Transcriptome Assembly 
+### Trinity 
 
 
 # Time frame 
@@ -32,7 +39,7 @@ The program **Canu** will be used for genome assembly - 17 hours - 4 cores.
 ### Correcting the assembly using Illumina reads.
 **Pilon** will be used for this - 30 min - 2 cores.
 ### Evaluation of the assembly quality. 
-For the evaluation of the assembly quality the N50-value can be used.  
+**MUMmer** can be used for the evaluation of the assembly quality. - 5 min - 1 core. 
 
 ## Checkpoint 3, 24/4 - Transcriptome Assembly.
 **Trinity** will be used for the transcriptome assembly - 5.5 hours - 4 cores. 
