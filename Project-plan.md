@@ -1,7 +1,7 @@
 # Wiki for lab assignment in the course Genome Analysis (1MB462)
 This repository holds the planning and the code for the lab assignment in the course Genome Analysis. 
-## Project plan 
-### Overview of the project  
+# Project plan 
+# Overview of the project  
 Should include: 
 * Goals  
 * Type of sample  
@@ -15,37 +15,37 @@ In the context of this project, the goal is to get biologically interpretable re
 
 for the genome assembly PacBio reads together with illumina reads will be used. The samples for this was taken from the stems of the durian fruit. The transcription analysis was made from Illumina reads of RNA samples taken from fruit arils 
 The type of data 
-### Which analyses / softwares
+# Which analyses / softwares
 •	Most relevant analyses
 
-### Time frame 
+# Time frame 
 The time frame that will be used is seen below. The checkpoints are the deadlines of when these task have to be done. If a checkpoint is reached earlier then the specified date the work for completing the next checkpoint will be started. 
 ## Checkpoint 1, 4/4 - Project planning
 Before this checkpoint a first draft of the project plan is going to be created. 
 
 ## Checkpoint 2, 12/4 - Genome Assembly.  
 The program **Canu** will be used for genome assembly - 17 hours - 4 cores.
-# Correcting the assembly using Illumina reads.
+### Correcting the assembly using Illumina reads.
 **Pilon** will be used for this - 30 min - 2 cores.
-# Evaluation of the assembly quality. 
+### Evaluation of the assembly quality. 
 For the evaluation of the assembly quality the N50-value can be used.  
 
 ## Checkpoint 3, 24/4 - Transcriptome Assembly.
 **Trinity** will be used for the transcriptome assembly - 5.5 hours - 4 cores. 
-# Trimming and quality checks of RNA reads. 
+### Trimming and quality checks of RNA reads. 
 **FastQC** will be used for the Reads Quality Control and will be run before and after the trimming of the RNA reads.
 **Trimmomatic** used for the pre-processing of the reads. 
  
 ## Checkpoint 4, 2/5 - Genome Annotation.
-# Structural and functional annotation.
+### Structural and functional annotation.
 **Maker2** will be used for the annotation - 12 hours for the first rount, 4 cores. - 6 hours for the second round. 
-# DNA mapping 
+### DNA mapping 
 **BWA** will be used for the mapping of the DNA. - 1 hour - 2 cores. 
 
 
 ## Checkpoint 5, 2/7 - RNA mapping. 
 **Tophat** will be used for the RNA mapping. - 5 hours - 2 cores. 
-# Differential expression analyses. 
+### Differential expression analyses. 
 **Deseq2** will be used for this. 
 
 
@@ -53,8 +53,8 @@ Should include:
 Attention to checkpoints 
 Plan for long running times 
 
-### Data management plan
+# Data management plan
 My plan is to keep the source-files of the data in a compressed format and with their original name in a folder data/raw_data. the trimmed data will also be in their original form in data/trimmed_data. There will be references to these datafiles with other names in the analysis subfolders. All of the analysis-folders will be namned beginning with a number depending on when they are done so that the structure will be easy to follow. The code will be kept in a separate folder as well, with an active version control via GitHub. 
 
-## Author
+# Author
 * **Erik Olby** - *Owner of this repository and student at the genome analysis course.* 
