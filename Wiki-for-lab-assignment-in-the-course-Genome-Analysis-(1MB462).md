@@ -1,6 +1,5 @@
-# Wiki for lab assignment in the course Genome Analysis (1MB462)
-This repository holds the planning and the code for the lab assignment in the course Genome Analysis. 
 # Project plan 
+This section describes the project plan. What will be done and how it will be done in the given time frame. 
 # Overview of the project  
 Should include: 
 * Goals  
@@ -13,10 +12,15 @@ The goal in this study was to aquire more genetic knowledge about the famous dur
 
 In the context of this project, the goal is to get biologically interpretable results that hopefully is similiair to the results that Teh *et al.* got.  
 
-for the genome assembly PacBio reads together with illumina reads will be used. The samples for this was taken from the stems of the durian fruit. The transcription analysis was made from Illumina reads of RNA samples taken from fruit arils 
-The type of data 
+for the genome assembly PacBio reads together with illumina reads will be used. The samples for this was taken from the stems of the durian fruit. The transcription analysis was made from Illumina reads of RNA samples taken from fruit arils, root, stem and leaves.  
+
 # Which analyses / softwares
-•	Most relevant analyses
+## Genome Assembly
+### Canu
+Canu is used for whole genome 
+Canu is a de novo whole-genome shotgun (WGS) assembler especially
+design for long-read sequencing technologies.
+
 
 # Time frame 
 The time frame that will be used is seen below. The checkpoints are the deadlines of when these task have to be done. If a checkpoint is reached earlier then the specified date the work for completing the next checkpoint will be started. 
@@ -42,16 +46,10 @@ For the evaluation of the assembly quality the N50-value can be used.
 ### DNA mapping 
 **BWA** will be used for the mapping of the DNA. - 1 hour - 2 cores. 
 
-
 ## Checkpoint 5, 2/7 - RNA mapping. 
 **Tophat** will be used for the RNA mapping. - 5 hours - 2 cores. 
 ### Differential expression analyses. 
 **Deseq2** will be used for this. 
-
-
-Should include: 
-Attention to checkpoints 
-Plan for long running times 
 
 # Data management plan
 My plan is to keep the source-files of the data in a compressed format and with their original name in a folder data/raw_data. the trimmed data will also be in their original form in data/trimmed_data. There will be references to these datafiles with other names in the analysis subfolders. All of the analysis-folders will be namned beginning with a number depending on when they are done so that the structure will be easy to follow. The code will be kept in a separate folder as well, with an active version control via GitHub. 
