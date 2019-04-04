@@ -1,4 +1,4 @@
-# Project plan 
+ 
 This section describes the project plan. What will be done and how it will be done in the given time frame. 
 # Overview of the project  
 This project will reproduce the study described in the article *“The draft genome of tropical fruit durian Durio zibethinus”* made by Teh *et al.* 2017.
