@@ -58,7 +58,6 @@ Before this checkpoint a first draft of the project plan is going to be created.
 ## Checkpoint 2, 12/4 - Genome Assembly.  
 The program **Canu** will be used for genome assembly - 17 hours - 4 cores.
 ### Correcting the assembly using Illumina reads.
-**FastQC** will be used for quality control of Illumina sequences. - 3 min - 2 cores. 
 **Trimmomatic** will be used for the Illumina adapter trimming. - 10 min/file - 2 cores. 
 **Pilon** will be used for the assembly correction - 30 min - 2 cores.
 ### Evaluation of the assembly quality. 
