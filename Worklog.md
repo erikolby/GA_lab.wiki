@@ -6,4 +6,6 @@ The result-file from the genome assembly by canu can be found in the file: /home
 This [link](https://hcc.unl.edu/docs/guides/running_applications/bioinformatics_tools/alignment_tools/bwa/running_bwa_commands/) was followed to align the Illumina sequences to the references genome. 
 After some research it was found out that the Illumina sequences already was trimmed, so the alignment process could be started without first doing the trimming. The align files will later be put into the software Pilon at another day.   
 ## 11/4-19
-The SAM files from the BWA program was made into BAM files by the samtools program. The same program was then used for ordering and indexing of the files which was something that needed to be done before running Pilon. For the 
+The SAM files from the BWA program was made into BAM files by the samtools program. The same program was then used for ordering and indexing of the files which was something that needed to be done before running Pilon. [These](https://www.biostars.org/p/316805/) Instructions was followed for the ordering (sorting) and indexing. Pilon was run with a bash-script that can be found in this repository. 
+No evaluation of the assembly was done because this did not fit our dataset. 
+After this, the work on the transcriptomic-part started.  
