@@ -8,4 +8,6 @@ After some research it was found out that the Illumina sequences already was tri
 ## 11/4-19
 The SAM files from the BWA program was made into BAM files by the samtools program. The same program was then used for ordering and indexing of the files which was something that needed to be done before running Pilon. [These](https://www.biostars.org/p/316805/) Instructions was followed for the ordering (sorting) and indexing. Pilon was run with a bash-script that can be found in this repository. 
 No evaluation of the assembly was done because this did not fit our dataset. 
-After this, the work on the transcriptomic-part started.  
+After this, the work on the transcriptomic-part started. The program Trimmomatic was run on the untrimmed Illumina reads. The bash code for this can be seen in this repository.   
+## 12/4-19
+The trimmed Illumina reads was indexed using the program Bowtie. How this program was executed can be seen in the code section of this repository under bowtie_fastQC_bash.txt. After Bowtie was done these indexed files was used to run the program TopHat. TopHat was run with a loop shell script that can be seen under the code tab in this repository.  
