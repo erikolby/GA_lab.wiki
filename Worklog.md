@@ -12,6 +12,9 @@ After this, the work on the transcriptomic-part started. The program Trimmomatic
 ## 12/4-19
 The trimmed Illumina reads was indexed using the program Bowtie. How this program was executed can be seen in the code section of this repository under bowtie_fastQC_bash.txt. After Bowtie was done these indexed files was used to run the program TopHat. TopHat was run with a loop shell script that can be seen under the code tab in this repository.  
 ## 24/4-19
-Trinity was run from the result of TopHat. The maximum intron size was set to 10 kbp as the same has been done for 
+Trinity was set up to run the result of TopHat. The maximum intron size was set to 10 kbp as the same has been done for 
 G. raimondii (cotton) in [this](https://www.cell.com/molecular-plant/pdf/S1674-2052(14)60785-1.pdf) study. 
 A script was written for sorting the bam files from TopHat. There was not enough time to run Trinity, but a script was written, an output folder still needs to be specified in this. 
+## 25/4-19
+Trinity was run with the script that can be seen in this repository under code with the name trinity_script.sh. 
+The memory was not sufficient to run the script so data from the analysis repository was deleted. The unsorted bam files from the output of TopHat was also removed. 
