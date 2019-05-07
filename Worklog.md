@@ -20,4 +20,6 @@ Trinity was run with the script that can be seen in this repository under code w
 The memory was not sufficient to run the script so data from the analysis repository was deleted. The unsorted bam files from the output of TopHat was also removed. 
 ## 2/5-19
 After many tries of running Trinity and getting the same problem a merging of the bam files was done and a sorting of this merged file so that Trinity could be run on a single file. The commands for this can be found in the file "merge_sorted_commands.txt". This can reduce the memory usage and make it runnable on UPPMAX. Several test-tries of trinity have been done where 16gb of free space was not sufficient for running the program. 
-The new batch-script for running Trinity was sent and can be found in the script trinity_script_merged_file.sh.  
+The new batch-script for running Trinity was sent and can be found in the script trinity_script_merged_file.sh. 
+## 7/5-19
+This also proved to fail. All of the other files that are needed for further analysis was put into my local computer and the files at UPPMAX was deleted to save space. All the large files that where left was needed for this trinity analysis. Still the same memory error occurred with 18gb of free space. The batch script was updated with the flag --full_cleanup so that the run would not take up so much space.  
