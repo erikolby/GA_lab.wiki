@@ -23,3 +23,5 @@ After many tries of running Trinity and getting the same problem a merging of th
 The new batch-script for running Trinity was sent and can be found in the script trinity_script_merged_file.sh. 
 ## 7/5-19
 This also proved to fail. All of the other files that are needed for further analysis was put into my local computer and the files at UPPMAX was deleted to save space. All the large files that where left was needed for this trinity analysis. Still the same memory error occurred with 19gb of free space. The batch script was updated with the flag --full_cleanup so that the run would not take up so much space.  
+## 13/5-19
+For Trinity to work, not all RNA-read-files was merged. The scaffolds that where used was the ones ending with 92 (reads from leaf), 93 (reads from root), 96 (reads from stem) and 97 (reads from aril). These files was merged and sorted in the same way as described 2/5. Trinity was run on this sorted file for 5 hours with 4 cores. When this is done a Maker2 pipeline will be run on the resulting files. 
