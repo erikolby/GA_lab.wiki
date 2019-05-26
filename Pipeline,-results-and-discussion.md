@@ -13,7 +13,7 @@ For the genome assembly the program **Canu** was used. For the script running th
 Canu works by assembeling (in our case) PacBio-reads into contigs that represents our assembled genome (in this case only the assembly of scaffold 10). 
 
 ### Correction of the assembly 
-For corrections of this assembly Illumina paired end reads was used. These had already been trimmed so no trimming was done on these sequences. Before the assembly could be corrected, the Illumina reads had to be aligned to the assembled scaffold. This was done with the program BWA. Before an aligning could be done the assembly first needed to be indexed. For this the following commands was used:
+For corrections of this assembly Illumina paired end reads was used. These had already been trimmed so no trimming was done on these sequences. Before the assembly could be corrected, the Illumina reads had to be aligned to the assembled scaffold. This was done with the program **BWA**. Before an aligning could be done the assembly first needed to be indexed. For this the following commands was used:
 ```
 module load bioinfo-tools
 module load bwa/0.7.8
@@ -21,7 +21,7 @@ bwa index -a bwtsw input_reference.fasta index_prefix
 ``` 
 Where the option bwtsw was used because of the large genome size of Durian. 
 A shell-script was then used for the alignment. This script can be found [here](https://github.com/erikolby/GA_lab/blob/master/bwa_mem_align.sh). 
-BWA generates a SAM-file as output which is a file format describing the sequence alignment. Samtools was then used to convert this SAM-file into the smaller format of BAM which is easier to work with. The file was then sorted and indexed. For this the following commands was used: 
+BWA generates a SAM-file as output which is a file format describing the sequence alignment. **Samtools** was then used to convert this SAM-file into the smaller format of BAM which is easier to work with. The file was then sorted and indexed. For this the following commands was used: 
 ```
 module load bioinfo-tools
 module load samtools 
@@ -29,13 +29,19 @@ samtools view -S -b bwa_alignment.sam > bwa_alignment.bam
 samtools sort bwa_alignment.bam -o bwa_alignment.sorted.bam
 samtools index -b bwa_alignment.sorted.bam
 ```
-The program Pilon was then used for the correction of the assembly. Pilon uses the sorted and indexed alignment file of the Illumina reads as new evidence to correct the previously assembled scaffold. The script that was used to run Pilon can be found [here](https://github.com/erikolby/GA_lab/blob/master/pilon_run_script.sh). 
+The program **Pilon** was then used for the correction of the assembly. Pilon uses the sorted and indexed alignment file of the Illumina reads as new evidence to correct the previously assembled scaffold. The script that was used to run Pilon can be found [here](https://github.com/erikolby/GA_lab/blob/master/pilon_run_script.sh). 
 ### Evaluation of the assembly quality 
 The online tool [Quast](http://quast.bioinf.spbau.ru/) was used to do a quality assessment of the assembled genome. This was proved to be very fragmented, but the N50 value still had a reasonable amount of about 460 000. For more results and graphs see the result section. 
 A quality assessment of the genome assembly from the article was also done because this was used in some of the further analyses. The result from this proved to be a lot better then the result from the self assembled genome with no fragmentation of the scaffold and one big contig.
   
 ## Transcriptome Assembly 
-
+### Trimming Illumina-reads
+Trimming of the transcriptome Illumina reads was done for one sample (only the sample SRR6040095 that was untrimmed). The software trimmomatic was used for this. The command that was run can be seen below: 
+```
+java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE /home/erol7379/genome_analysis/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/erol7379/genome_analysis/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.2.fastq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/forward_paired.fq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/forward_unpaired.fq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/reverse_paired.fq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/reverse_unpaired.fq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+```
+Where the parameter "LEADING" means that the program cuts bases of the beginning of the read if below a threshold, "TRAILING" has the same function but acts on the end of the read. "SLIDINGWINDOW" analyses the read in a window-fashion, where if the average quality in the window goes below a threshold the part of the read is removed. "MINLEN" removes the read if it is shorter then the specified length.    
+### Assembly  
 ## Genome Annotation
 
 ## RNA Mapping & Expression analysis
