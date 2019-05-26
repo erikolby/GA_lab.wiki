@@ -41,6 +41,8 @@ Trimming of the transcriptome Illumina reads was done for one sample (only the s
 java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE /home/erol7379/genome_analysis/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.1.fastq.gz /home/erol7379/genome_analysis/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.2.fastq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/forward_paired.fq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/forward_unpaired.fq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/reverse_paired.fq.gz /home/erol7379/genome_analysis/analyses/03_trascript_trimming/reverse_unpaired.fq.gz LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```
 Where the parameter "LEADING" means that the program cuts bases of the beginning of the read if below a threshold, "TRAILING" has the same function but acts on the end of the read. "SLIDINGWINDOW" analyses the read in a window-fashion, where if the average quality in the window goes below a threshold the part of the read is removed. "MINLEN" removes the read if it is shorter then the specified length.    
+### Quality assessment of trimmed reads 
+An assessment of the trimmed reads was done with fastQC (write the fastQC commands) this proved to give an increase blabla see result section for further results and discussion.
 ### Assembly  
 ## Genome Annotation
 
