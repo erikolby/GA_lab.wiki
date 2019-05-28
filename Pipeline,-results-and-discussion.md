@@ -42,8 +42,25 @@ java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE /hom
 ```
 Where the parameter "LEADING" means that the program cuts bases of the beginning of the read if below a threshold, "TRAILING" has the same function but acts on the end of the read. "SLIDINGWINDOW" analyses the read in a window-fashion, where if the average quality in the window goes below a threshold the part of the read is removed. "MINLEN" removes the read if it is shorter then the specified length.    
 ### Quality assessment of trimmed reads 
-An assessment of the trimmed reads was done with fastQC (write the fastQC commands) this proved to give an increase blabla see result section for further results and discussion.
-### Assembly  
+An assessment of the quality before and after the trimming of the reads was done with the program **FastQC** where the command used for this can be seen below:
+```
+module load bioinfo-tools
+module load fastqc
+fastqc /home/erol7379/genome_analysis/data/raw_data/transcriptome/untrimmed/SRR6040095_scaffold_10.2.fastq.gz /home/erol7379/genome_analysis/data/raw_data/transcriptome/trimmed/
+
+``` 
+This proved to give an increase in the mean quality score in the bases at the end of the reads (it is normal for bases in the end of a read to have a lower quality score). See the result section for further results and discussion around these results.
+### Pre-Assembly Work  
+The trimmed Illumina reads was indexed using the program **Bowtie**. This program was executed using the following commands: 
+```
+module load bioinfo-tools 
+module load bowtie2
+bowtie2-build pilon_output.fasta bowtie_output_index
+``` 
+After the indexing of the files these where aligned to the assembled scaffold using the program **Tophat**. See the shellscript with the name tophat_script.sh for how to run this program in a loop over all of the indexed transcript samples.
+These where then merged and sorted bam files blabla... 
+### Assembly
+Trinity and transrate for assembly quality assessment. 
 ## Genome Annotation
 
 ## RNA Mapping & Expression analysis
