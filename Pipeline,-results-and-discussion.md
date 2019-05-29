@@ -58,11 +58,23 @@ module load bowtie2
 bowtie2-build pilon_output.fasta bowtie_output_index
 ``` 
 After the indexing of the files these where aligned to the assembled scaffold using the program **Tophat**. See the shellscript with the name tophat_script.sh for how to run this program in a loop over all of the indexed transcript samples.
-These where then merged and sorted bam files blabla... 
-### Assembly
-Trinity and transrate for assembly quality assessment. 
-## Genome Annotation
+The created BAM-files ending with 92 (reads from leaf), 93 (reads from root), 96 (reads from stem) and 97 (reads from aril) where then merged and sorted with the software **Samtools**. The commands for how to do this can be seen below: 
+```
+module load bioinfo-tools
+module load samtools
+samtools merge merged_tophat_out.bam *.bam
+samtools sort merged_tophat_out.bam -o /home/erol7379/genome_analysis/analyses/04_tophat_transcript_mapping/merged_sorted_outfile/merged_sorted_outfile.bam
 
+```
+Where the merge command was done in a folder where all of the desired bam files to be merged where located. 
+### Assembly
+For the assembly of the transcriptome the program **Trinity** was used. This program uses the merged and sorted bam-files that are aligned to the scaffold to try to assemble the transcriptome. Ei. I used a genome guided approach. The Max intron length was set to 10000 bases because this was the max intron length in [this](https://www.cell.com/molecular-plant/pdf/S1674-2052(14)60785-1.pdf) article where they investigated, to Durian, the related species *G. raimondii* (cotton). The software **Transrate** was then used to check the quality of the created transcriptome assembly. Transrate proved to give logical results in form of number of sequences and N50-value, therefore the assembled transcriptome was used in further analyses. 
+## Genome Annotation
+### Structural Annotation
+The pipeline for the structural annotation that was followed was this: 
+First running **MAKER** with *est*-evidence in the form of the assembled transcriptome. Then train the gene predictor SNAP based on these results. After this run MAKER again but also with the model that SNAP created (in this step I did not use the EST evidence). Then repeat these two steps again, running SNAP again and then MAKER. 
+After maker has been run three times the gene predictor AUGUSTUS is trained on the result. MAKER is the run with the AUGUSTUS results and the parameter "keep_preds=1" (=1 means that it is turned on). 
+### Functional Annotation
 ## RNA Mapping & Expression analysis
 
 
