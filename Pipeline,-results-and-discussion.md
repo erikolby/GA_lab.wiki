@@ -140,6 +140,8 @@ Plotting of the expression of the different genes was done in R-studio. The pack
 ## Expression Analysis
 Below can be seen the heatmap over the expression in the different tissues of the plant. It was generated from R with the package DESeq2:
 ![Heatmap showing the different expression levels for highly expressed genes in different tissues. ](https://github.com/erikolby/GA_lab/blob/master/RESULTS/heatmap_image.png)  
+Out of these expressed genes the most noteworthy that I found was the one ending with the number 8047. [According to NCBI](https://www.ncbi.nlm.nih.gov/gene/111308047) this gene codes for a methionine-gamma-lyase-like enzyme. This type of enzyme is thought to be involved in the creation of the volatile sulfur compounds that give the Durian fruit its characteristic taste and smell. We can see in the heatmap above that this gene is highly upregulated in the aril (fruit) part of the plant, which concurs with previous findings of that this enzyme is involved in this process. In the article (having the whole genome and not just a single scaffold) they found four of these types of genes, where two of them was similar to 
+
 Most of the genes that where found to be expressed highly only in specific tissue-types where done so out of non, what I found, logical reasons. From what could be derived from NCBI most of the genes coded for enzymes or transcription factors that biologically should be expressed in all of the cells of the plant. A possible reason for this could be that some of the functional annotations found on NCBI could be wrong. Many of these annotations also said that it coded for "like"-function to what was thought so probably there is a lot more interesting to be discovered in the functional annotating part.  
 
 
