@@ -132,9 +132,17 @@ gffread my.gff3 -T -o my.gtf
 ```
 This was done so the file could be use as an input to the program **htseq-count** which is used to count the number of transcripts that map to a specific annotated gene. See [this](https://github.com/erikolby/GA_lab/blob/master/htseq_count_script.sh) script for further insight in how to run this program.  
 ### Plotting in R
-Plotting of the expression of the different genes was done in R-studio. The package DESeq2 was used for this. DESeq2  
-# Results 
-Here I will write my results! Quast, QCanalysis, Annotation, transcriptome mapping etc. 
+Plotting of the expression of the different genes was done in R-studio. The package DESeq2 was used for this. A heatmap was constructed and a PCR plot was done for the different tissue-types (aril, stem, fruit and leaf). The highly expressed genes in the different tissues where further investigating by searching for their function at the NCBI website. 
+# Results and Discussion
+## Quast
+## QCanalysis
+## Annotation or why it did not work. 
+## Expression Analysis
+Below can be seen the heatmap over the expression in the different tissues of the plant. It was generated from R with the package DESeq2:
+![Heatmap showing the different expression levels for highly expressed genes in different tissues. ](https://github.com/erikolby/GA_lab/blob/master/RESULTS/heatmap_image.png)  
+Most of the genes that where found to be expressed highly only in specific tissue-types where done so out of non, what I found, logical reasons. From what could be derived from NCBI most of the genes coded for enzymes or transcription factors that biologically should be expressed in all of the cells of the plant. A possible reason for this could be that some of the functional annotations found on NCBI could be wrong. Many of these annotations also said that it coded for "like"-function to what was thought so probably there is a lot more interesting to be discovered in the functional annotating part.  
+
+
 # Discussion 
 (Any general thoughts, discussions, speculation, etc that you may have about the
 project)
