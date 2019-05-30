@@ -94,13 +94,43 @@ forge export.ann export.dna
 hmm-assembler.pl name_of_my_assembly . > name_of_my_assembly.hmm
 ```  
 The first *gff3_merge* command creates a single GFF3-file that contains all of the current gene predictions from that MAKER-round. The *maker2zff* command creates the *genome.ann* and the *genome.dna* files that contains information of the annotated sequences (introns exons etc).
-*fathom* with the flag *-validate* checks if the files have any sequences that have reported an error. In that case these have to be removed. *-categorize* breaks the sequence into fragments so there is one gene per sequence. and the number "1000" means that we will have a maximum of that many bases on each side of the genes. 
+*fathom* with the flag *-validate* checks if the files have any sequences that have reported an error. In that case these have to be removed. 
+*-categorize* breaks the sequence into fragments so there is one gene per sequence. and the number "1000" means that we will have a maximum of that many bases on each side of the genes. 
 [*-export*](https://github.com/KorfLab/SNAP) with the flag *-plus* makes the unigenes into plus stranded sequences. The program *forge* is used for parameter estimation. 
-*hmm-assembler.pl* builds the hidden markov model that is used in the new round to increase the annotating power of MAKER.    
+*hmm-assembler.pl* builds the hidden markov model that is used in the new round to increase the annotating power of MAKER.
+The commands for the gene predictor **AUGUSTUS**: 
+```
+cp -r /sw/apps/bioinfo/augustus/3.2.3/rackham/config/* config/
+chmod -R 0777 species/arabidinopsis/
+zff2augustus_gbk.pl > augustus.gbk
+perl randomSplit.pl augustus.gbk 100
+
+etraining --species=arabidinopsis augustus.gbk.train
+augustus --species=arabidinopsis augustus.gbk.test | tee first_training.out
+optimize_augustus.pl --species=arabidinopsis augustus.gbk.train --AUGUSTUS_CONFIG_PATH=/path_to_config_file
+```    
+Firstly the config folder needed to be added to a place where it could be modified by me in UPPMAX. And the arabidinopsis folder was given the correct permissions with the chmod command. It is this model species that is used as a species during this run, this is because its genome is somewhat similar to the one of Durian. 
+*Eraining* trained augustus and after this command the training was evaluated and output from the test was saved to the file "first_training.out". 
+*Optimize_augustus.pl* was used to improve the prediction parameters. 
+After the optimizing step the training and evaluation step should be repeated and a comparison between this evaluation and the previous one can be done. 
+MAKER can then be re-run with the gene predictions from AUGUSTUS. To do this in the MAKER opts control-file the *augustus_species* option first needs to be set to in my case "arabidinopsis". 
+**GeneMark** should then be able to run with a command similar to this: 
+```
+gmes_petap.pl -ES -cores 4 -sequence /path/to/my/assembly.fasta
+```      
+In the MAKER opts control-file the parameter *gmhmm* can then be set to the path to the HMM file generated from GeneMark. 
+In my case running AUGUSTUS and GeneMark was not done because of problems with running the optimze_augustus.pl script timing out. The annotated file from the authors of the article was instead downloaded from NCBI for further analysis. 
 ### Functional Annotation
+For functional annotation the software **eggNOG-mapper** was used for functional annotation of both the downloaded structural annotation and for the faulty annotation that was generated from the MAKER-SNAP rounds. No genes of interest was found this way.   
 ## RNA Mapping & Expression analysis
-
-
+To be able to map reads to the annotated scaffold the transcriptome samples (the same four as before) had to be aligned to the assembled scaffold done by the article authors. This was following the same workflow as before indexed using BowTie and then aligned by TopHat. Samtools was then used for sorting the resulting files (this was done on the default by name). The annotated file in gff-format was converted to gtf through the software **Cufflinks**: 
+```
+module load bioinfo-tools 
+module load cufflinks
+gffread my.gff3 -T -o my.gtf
+```
+ 
+This was done so the file could be use as an input to the program **htseq-count** which is used to count the number of transcripts that map to a specific annotated gene. See [this](https://github.com/erikolby/GA_lab/blob/master/htseq_count_script.sh) script for further insight in how to run this program.  
 # Results 
 Here I will write my results! Quast, QCanalysis, Annotation, transcriptome mapping etc. 
 # Discussion 
