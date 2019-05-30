@@ -132,7 +132,7 @@ gffread my.gff3 -T -o my.gtf
 ```
 This was done so the file could be use as an input to the program **htseq-count** which is used to count the number of transcripts that map to a specific annotated gene. See [this](https://github.com/erikolby/GA_lab/blob/master/htseq_count_script.sh) script for further insight in how to run this program.  
 ### Plotting in R
-Plotting of the expression of the different genes was done in R-studio. The package DESeq2 was used for this. A heatmap was constructed and a PCR plot was done for the different tissue-types (aril, stem, fruit and leaf). The highly expressed genes in the different tissues where further investigating by searching for their function at the NCBI website. 
+Plotting of the expression of the different genes was done in R-studio. The package DESeq2 was used for this. A heatmap was constructed and a PCR plot was done for the different tissue-types (aril, stem, fruit and leaf). The highly expressed genes in the different tissues where further investigating by searching for their function at the NCBI website. See [this](https://github.com/erikolby/GA_lab/blob/master/expression_heatmap.R) script for the code of how this was done. 
 # Results and Discussion
 ## Quast
 ## QCanalysis
