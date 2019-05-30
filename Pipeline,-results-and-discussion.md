@@ -137,11 +137,20 @@ Plotting of the expression of the different genes was done in R-studio. The pack
 ## Quast
 Quast was used for testing the quality of the assembled scaffold. The direct output for running Quast on the assembled scaffold before and after correction with Pilon can be seen below: 
 ![Quast results](https://github.com/erikolby/GA_lab/blob/master/RESULTS/quast_result.png)
-The file "genome_assembly.contigs" is before Pilon and the file "pilon_output" is after. We can see that it is hardly any difference between the two quality runs. We have the same number of contigs and the N50 value is almost identical both times. This could be because Pilon probably works mainly on a base-call level and corrects bases that have been wrongly annotated, rather then stitches together contigs. 
+The file "genome_assembly.contigs" is before Pilon and the file "pilon_output" is after. We can see that it is hardly any difference between the two quality runs. We have the same number of contigs and the N50 value is almost identical both times. This could be because Pilon probably works mainly on a base-call level and corrects bases that have been wrongly called, rather then stitches together contigs. 
 A plot over the cummulative length of the contigs can be seen below: 
 ![Plot over cummulative length](https://github.com/erikolby/GA_lab/blob/master/RESULTS/image_over_plot.png)  
-## QCanalysis
-## Annotation or why it did not work. 
+This shows that we have very few long contigs that makes up a large amount of the the assembly and a lot of short contigs that together makes up about one third of the assembly. The reason for this assembly to be so fragmented could possibly be due to specific regions containing a lot of repetitive sequences and therefore making it hard for canu to correctly close those regions.  
+## QC-analysis of untrimmed/trimmed reads 
+The results of the QC-analysis before the trimming can be seen below: 
+![Quality before trimming](https://github.com/erikolby/GA_lab/blob/master/RESULTS/per_base_quality.png)
+## Annotation 
+The structural annotation did not work as planned. After running MAKER twice with SNAP and then moving on to AUGUSTUS, AUGUSTUS timed out after 20 hours with 4 cores on the optimization step. Something that I do not understand how it happened. I was advised not to use the gff file derived from MAKER because of its weird size. The picture below shows the size of the gff file: 
+![To many lines in the file](https://github.com/erikolby/GA_lab/blob/master/RESULTS/to_many_expressed_seq_match.png) 
+The gff-file that was downloaded from NCBI had a total of around 30000 rows. So that the error would not propagate through my pipeline, I continued for this reason on with the downloaded annotation file. 
+The functional annotation that was done with eggNOG-mapper on the protein-sequences that I had derived found 932 different proteins. The true number of proteins for this scaffold could be much higher, given how hard it is in eukaryotic organisms to derive the exact protein sequence given an gene (due to splicing of transcripts). 
+## Transcriptome assembly quality check 
+The output from Transrate gave that my assembled transcriptome had about 11k sequences and a N50 value of about 3kb. This seems like logical results given my eukaryotic organism and therefore I felt confident to continue doing my analysis on this assembly.  
 ## Expression Analysis
 ### PCA
 A PCA was done over the expression in the different tissues. The result from this can be seen below: 
