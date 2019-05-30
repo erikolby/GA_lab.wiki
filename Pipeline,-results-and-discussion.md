@@ -144,6 +144,10 @@ This shows that we have very few long contigs that makes up a large amount of th
 ## QC-analysis of untrimmed/trimmed reads 
 The results of the QC-analysis before the trimming can be seen below: 
 ![Quality before trimming](https://github.com/erikolby/GA_lab/blob/master/RESULTS/per_base_quality.png)
+We can see that in the end of the reads the quality score drops somewhat. This happens because at the end of sequencing by synthesis (which is a technique used by Illumina) strands in a cluster have a larger chance of being out of synch, therefore the base call can get unclear and the machine cannot read the base with high enough certainty. 
+After trimming the quality score goes up! Which can be seen in the image below: 
+![Image after trimming](https://github.com/erikolby/GA_lab/blob/master/RESULTS/per_base_quality_aftertrimming.png)
+Now almost all of the bases are on the green quality score level!
 ## Annotation 
 The structural annotation did not work as planned. After running MAKER twice with SNAP and then moving on to AUGUSTUS, AUGUSTUS timed out after 20 hours with 4 cores on the optimization step. Something that I do not understand how it happened. I was advised not to use the gff file derived from MAKER because of its weird size. The picture below shows the size of the gff file: 
 ![To many lines in the file](https://github.com/erikolby/GA_lab/blob/master/RESULTS/to_many_expressed_seq_match.png) 
