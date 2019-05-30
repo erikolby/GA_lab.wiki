@@ -1,10 +1,6 @@
-This section of the wiki describes what pipeline that was used, what results that where achieved and a discussion about these.
-Things to include: our goals/hypotheses (where shall I put this?, enough with ProjectPlan?) 
+This section of the wiki describes what pipeline that was used, what results that where achieved and a discussion about these. For goals and hypothesis of the project, see project plan. 
+ 
 # Pipeline 
-(A section for each analysis you run (quality control, assembly, RNA mapping, etc)
-with explanations on methods you are using, the results you got, a short discussion
-about them, etc)
-
 This section describes the different steps that have been done in this analysis. You will find everything in the order that it was done. *eg.* The pipeline starts with genome assembly, after the genome assembly we have the transcriptome assembly etc. 
 
 ## Genome Assembly 
@@ -166,9 +162,3 @@ Below can be seen the heatmap over the expression in the different tissues of th
 Out of these expressed genes the most noteworthy that I found was the one ending with the number 8047. [According to NCBI](https://www.ncbi.nlm.nih.gov/gene/111308047) this gene codes for a methionine-gamma-lyase-like enzyme. This type of enzyme is thought to be involved in the creation of the volatile sulfur compounds that give the Durian fruit its characteristic taste and smell. We can see in the heatmap above that this gene is highly upregulated in the aril (fruit) part of the plant, which concurs with previous findings of that this enzyme is involved in this process. In the article (having the whole genome and not just a single scaffold) they found four of these types of genes, where two of them was similar to the genes found in cotton and two had evolved further. This indicates a gene duplication event in durian that has happened after the divergence of the two species.   
 
 Most of the other genes that where found to be expressed highly only in specific tissue-types where done so out of non, what I found, logical reasons. From what could be derived from NCBI most of the genes coded for enzymes or transcription factors that biologically should be expressed in all of the cells of the plant. A possible reason for this could be that some of the functional annotations found on NCBI could be wrong. Many of these annotations also said that it coded for "like"-function to what was thought so probably there is a lot more interesting to be discovered in the functional annotating part.  
-
-
-# Discussion 
-(Any general thoughts, discussions, speculation, etc that you may have about the
-project)
-Add some answers to the questions in the LAB-manual!!
