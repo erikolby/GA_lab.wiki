@@ -123,16 +123,19 @@ In my case running AUGUSTUS and GeneMark was not done because of problems with r
 ### Functional Annotation
 For functional annotation the software **eggNOG-mapper** was used for functional annotation of both the downloaded structural annotation and for the faulty annotation that was generated from the MAKER-SNAP rounds. No genes of interest was found this way.   
 ## RNA Mapping & Expression analysis
+### Counting the number of transcripts
 To be able to map reads to the annotated scaffold the transcriptome samples (the same four as before) had to be aligned to the assembled scaffold done by the article authors. This was following the same workflow as before indexed using BowTie and then aligned by TopHat. Samtools was then used for sorting the resulting files (this was done on the default by name). The annotated file in gff-format was converted to gtf through the software **Cufflinks**: 
 ```
 module load bioinfo-tools 
 module load cufflinks
 gffread my.gff3 -T -o my.gtf
 ```
- 
 This was done so the file could be use as an input to the program **htseq-count** which is used to count the number of transcripts that map to a specific annotated gene. See [this](https://github.com/erikolby/GA_lab/blob/master/htseq_count_script.sh) script for further insight in how to run this program.  
+### Plotting in R
+Plotting of the expression of the different genes was done in R-studio. The package DESeq2 was used for this. DESeq2  
 # Results 
 Here I will write my results! Quast, QCanalysis, Annotation, transcriptome mapping etc. 
 # Discussion 
 (Any general thoughts, discussions, speculation, etc that you may have about the
 project)
+Add some answers to the questions in the LAB-manual!!
