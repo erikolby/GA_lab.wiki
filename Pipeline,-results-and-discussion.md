@@ -57,7 +57,7 @@ module load bioinfo-tools
 module load bowtie2
 bowtie2-build pilon_output.fasta bowtie_output_index
 ``` 
-After the indexing of the files these where aligned to the assembled scaffold using the program **Tophat**. See the shellscript with the name tophat_script.sh for how to run this program in a loop over all of the indexed transcript samples.
+After the indexing of the files these where aligned to the assembled scaffold using the program **Tophat**. See the shellscript with the name [tophat_script.sh](https://github.com/erikolby/GA_lab/blob/master/tophat_script.sh) for how to run this program in a loop over all of the indexed transcript samples.
 The created BAM-files ending with 92 (reads from leaf), 93 (reads from root), 96 (reads from stem) and 97 (reads from aril) where then merged and sorted with the software **Samtools**. The commands for how to do this can be seen below: 
 ```
 module load bioinfo-tools
@@ -72,8 +72,31 @@ For the assembly of the transcriptome the program **Trinity** was used. This pro
 ## Genome Annotation
 ### Structural Annotation
 The pipeline for the structural annotation that was followed was this: 
-First running **MAKER** with *est*-evidence in the form of the assembled transcriptome. Then train the gene predictor SNAP based on these results. After this run MAKER again but also with the model that SNAP created (in this step I did not use the EST evidence). Then repeat these two steps again, running SNAP again and then MAKER. 
-After maker has been run three times the gene predictor AUGUSTUS is trained on the result. MAKER is the run with the AUGUSTUS results and the parameter "keep_preds=1" (=1 means that it is turned on). 
+First running **MAKER** with EST-evidence in the form of the assembled transcriptome. Then train the gene predictor SNAP based on these results. After this run MAKER again but also with the model that SNAP created (in this step I did not use the EST evidence). Then repeat these two steps again, running SNAP again and then MAKER. 
+After MAKER has been run three times the gene predictor AUGUSTUS is trained on the result. MAKER is then run with the AUGUSTUS results and the parameter "keep_preds=1" (=1 means that it is turned on). 
+In the last step MAKER is run (together with the evidence from SNAP and AUGUSTUS) with the evidence from the gene predictor GeneMark. 
+When running MAKER the first time this command was run in order to create all of the control-files for MAKER: 
+```
+module load bioinfo-tools 
+module load maker 
+maker -CTL
+```
+The created control file with the name "maker_opts.ctl" was then modified so that the path to the assembled genome was set as well as the path to the EST-evidence (in the form of the assembled trascriptome) and a specification this was an eukaryote organism. Because there was EST evidence the parameter "est2genome" was set to 1.
+MAKER was then run in the same directory as these control files. The bash-script for running MAKER is on this repository called [maker_script.sh](https://github.com/erikolby/GA_lab/blob/master/maker_script.sh) 
+The following commands was done in order to train SNAP on the evidence from the MAKER run: 
+```
+gff3_merge -d name_of_my_assembly_datastore_index.log
+maker2zff name_of_my_assembly.all.gff
+fathom genome.ann genome.dna -validate > snap_validate_output.txt
+fathom genome.ann genome.dna -categorize 1000
+fathom uni.ann uni.dna -export 1000 -plus
+forge export.ann export.dna
+hmm-assembler.pl name_of_my_assembly . > name_of_my_assembly.hmm
+```  
+The first *gff3_merge* command creates a single GFF3-file that contains all of the current gene predictions from that MAKER-round. The *maker2zff* command creates the *genome.ann* and the *genome.dna* files that contains information of the annotated sequences (introns exons etc).
+*fathom* with the flag *-validate* checks if the files have any sequences that have reported an error. In that case these have to be removed. *-categorize* breaks the sequence into fragments so there is one gene per sequence. and the number "1000" means that we will have a maximum of that many bases on each side of the genes. 
+[*-export*](https://github.com/KorfLab/SNAP) with the flag *-plus* makes the unigenes into plus stranded sequences. The program *forge* is used for parameter estimation. 
+*hmm-assembler.pl* builds the hidden markov model that is used in the new round to increase the annotating power of MAKER.    
 ### Functional Annotation
 ## RNA Mapping & Expression analysis
 
